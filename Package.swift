@@ -7,7 +7,7 @@ let package = Package(
     name: "LimelightSDKLevelPlayAdapter",
     defaultLocalization: "en",
     platforms: [
-        .iOS(.v12),
+        .iOS(.v15),
     ],
     products: [
         .library(
@@ -16,25 +16,21 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/Limelight/limelight-sdk-spm.git", .upToNextMajor(from: "0.1.0")),
+        .package(url: "https://github.com/ProjectLimelight/limelight-sdk-spm.git", .upToNextMajor(from: "1.4.20")),
+        .package(url: "https://github.com/ironsource-mobile/LevelPlay-Swift-Package", .upToNextMajor(from: "9.3.0")),
     ],
     targets: [
         .binaryTarget(
             name: "LimelightSDKLevelPlayAdapter",
-            url: "https://limelight-sdk.s3.amazonaws.com/iOS/LimelightSDKLevelPlayAdapter/1.0.0/LimelightSDKLevelPlayAdapter.xcframework.zip",
-            checksum: "74506108bd465f1d0e2217074e0651562265522e2d00ccf9ac2b15972519c475"
-        ),
-        .binaryTarget(
-            name: "IronSource",
-            url: "https://github.com/ironsource-mobile/iOS-sdk/releases/download/IronSource_9.4.1/IronSource9.4.1.zip",
-            checksum: "bbf6c7fa509a346ca126082a711ff30eeebfa0b557098d2b5c1e470f40626fe7"
+            url: "https://limelight-sdk.s3.amazonaws.com/iOS/LimelightSDKLevelPlayAdapter/1.4.20/LimelightSDKLevelPlayAdapter.xcframework.zip",
+            checksum: "3f155e6797f92c48681565a813fe9d3b2b338436a5451fac5988fd981b2c9e3b"
         ),
         .target(
             name: "LimelightSDKLevelPlayAdapterResources",
             dependencies: [
                 .target(name: "LimelightSDKLevelPlayAdapter"),
                 .product(name: "LimelightSDK", package: "limelight-sdk-spm"),
-                .target(name: "IronSource"),
+                .product(name: "UnityMediationSDK", package: "LevelPlay-Swift-Package"),
             ]
         ),
     ]

@@ -10,6 +10,6 @@ To integrate the SDK into your project using Swift Package Manager, [add as a Xc
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/limelight-adapter-levelplay-spm.git", .upToNextMajor(from: "1.0.0"))
+    .package(url: "https://github.com/ProjectLimelight/limelight-adapter-levelplay-spm.git", .upToNextMajor(from: "1.0.0"))
 ]
 ```
